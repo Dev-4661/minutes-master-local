@@ -1,0 +1,43 @@
+type User @table {
+  email: String!
+  displayName: String!
+  createdAt: Timestamp!
+  photoUrl: String
+}
+
+type Meeting @table {
+  title: String!
+  date: Date!
+  organizerEmail: String!
+  createdAt: Timestamp!
+  agenda: String
+  attendeeEmails: [String]
+  organizer: User
+}
+
+type DiscussionPoint @table {
+  content: String!
+  createdAt: Timestamp!
+  meeting: Meeting
+}
+
+type ActionItem @table {
+  description: String!
+  ownerName: String!
+  ownerEmail: String!
+  dueDate: Date!
+  status: String! # OPEN, IN_PROGRESS, COMPLETED, OVERDUE
+  createdAt: Timestamp!
+  remarks: String
+  meeting: Meeting
+  owner: User
+  relatedDiscussionPoint: DiscussionPoint
+}
+
+type ActivityLog @table {
+  timestamp: Timestamp!
+  message: String!
+  type: String! # MEETING_CREATED, ACTION_ITEM_ADDED, STATUS_UPDATED, etc.
+  meeting: Meeting
+  actor: User
+}

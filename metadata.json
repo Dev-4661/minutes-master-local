@@ -1,0 +1,5 @@
+{
+  "name": " MinutesMaster AI -DEV",
+  "description": "An intelligent Minutes of Meeting (MoM) manager that extracts action items from meeting files, tracks progress, and manages automated reminders.",
+  "requestFramePermissions": []
+}
